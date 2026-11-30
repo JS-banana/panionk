@@ -51,6 +51,15 @@ export const projects: Project[] = [
     icon: '/assets/projects/any-ideas.png',
   },
   {
+    name: 'My Lovely Home',
+    desc: '把家搬进浏览器，逛 3D 小家，看空间、智能和网络规划',
+    href: 'https://home.laifuyou.com/',
+    group: 'website',
+    schemaType: 'WebApplication',
+    applicationCategory: 'LifestyleApplication',
+    icon: '/assets/projects/my-lovely-home.png',
+  },
+  {
     name: "Let's Do",
     desc: '在 Mac 上随手记待办，按周排进日历',
     href: 'https://github.com/JS-banana/lets-do',
