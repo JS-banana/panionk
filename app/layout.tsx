@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import localFont from 'next/font/local';
+import Script from 'next/script';
 import { siteMeta } from '@/data/site';
 import { siteJsonLd } from '@/lib/json-ld';
 import { siteUrl } from '@/lib/site-url';
@@ -50,6 +51,25 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd()) }}
         />
         {children}
+        <Script id="google-analytics" strategy="afterInteractive">
+          {`
+            if (window.location.hostname === 'laifuyou.com') {
+              const measurementId = 'G-F6T8EHWG03';
+              window.dataLayer = window.dataLayer || [];
+              window.gtag = function () { window.dataLayer.push(arguments); };
+              window.gtag('js', new Date());
+              window.gtag('config', measurementId, {
+                allow_google_signals: false,
+                allow_ad_personalization_signals: false,
+              });
+
+              const tag = document.createElement('script');
+              tag.async = true;
+              tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + measurementId;
+              document.head.append(tag);
+            }
+          `}
+        </Script>
       </body>
     </html>
   );
