@@ -281,6 +281,47 @@ a {
   transform: scale(0.98);
 }
 
+/* ─── 404 ─── */
+.not-found {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 72px 0;
+}
+
+.not-found-code {
+  font-family: var(--mono), var(--sans);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  animation: rise-in var(--dur-enter) var(--ease) both;
+}
+
+.not-found-title {
+  margin-top: 10px;
+  font-family: var(--hand);
+  font-size: clamp(32px, 4.2vw, 44px);
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--ink);
+  animation: rise-in var(--dur-enter) var(--ease) 70ms both;
+}
+
+.not-found-lede {
+  margin-top: 12px;
+  font-size: 15.5px;
+  line-height: 1.8;
+  color: var(--ink-2);
+  animation: rise-in var(--dur-enter) var(--ease) 130ms both;
+}
+
+.not-found-home {
+  margin-top: 24px;
+  animation: rise-in var(--dur-enter) var(--ease) 190ms both;
+}
+
 /* ─── 分组与卡片 ─── */
 .group-section {
   padding: 0 0 40px;

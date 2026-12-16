@@ -42,6 +42,8 @@ One scrollable page (`max-width: 1080px`), no top navigation:
 3. **软件工具** — 4×1 desktop card grid (2×2 tablet, 1 col mobile) with a `全部仓库 →` link in the section header; bottom metadata shows `platform · 开源`.
 4. **Footer** — sticky closing bar with the handwritten English signoff, copyright line, and compact social icon row.
 
+The only other page is the static 404 (`app/not-found.tsx` → `components/panionk/NotFound.tsx`, exported as `out/404.html`, `noindex`), which reuses the paper surface with a handwritten heading and a pill link back home. `app/favicon.ico` (16/32/48, rendered from `app/icon.svg`) sits alongside the SVG icon for crawlers such as Baidu that do not read SVG favicons.
+
 Do not list individual blog posts or fetch external feeds at build/runtime; the site is 100% static.
 
 ## Site Content & Fonts
