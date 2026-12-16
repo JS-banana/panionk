@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 
-export function Reveal({ children, id }: { children: ReactNode; id?: string }) {
+export function Reveal({ children, id, className }: { children: ReactNode; id?: string; className?: string }) {
   const ref = useRef<HTMLElement>(null);
   const [shown, setShown] = useState(true);
 
@@ -12,7 +12,7 @@ export function Reveal({ children, id }: { children: ReactNode; id?: string }) {
     if (!node) return;
 
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const belowFold = node.getBoundingClientRect().top > window.innerHeight;
+    const belowFold = node.getBoundingClientRect().top > window.innerHeight * 0.96;
     if (reduced || !belowFold || !('IntersectionObserver' in window)) {
       return;
     }
@@ -34,8 +34,10 @@ export function Reveal({ children, id }: { children: ReactNode; id?: string }) {
     return () => observer.disconnect();
   }, []);
 
+  const classes = ['reveal', shown ? 'in' : '', className ?? ''].filter(Boolean).join(' ');
+
   return (
-    <section id={id} ref={ref} className={shown ? 'reveal in' : 'reveal'}>
+    <section id={id} ref={ref} className={classes}>
       {children}
     </section>
   );

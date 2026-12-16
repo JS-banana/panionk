@@ -14,6 +14,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
+    "fonts:subset": "bash scripts/subset-fonts.sh",
     "ship": "bash scripts/deploy.sh",
     "rollback": "bash scripts/deploy.sh --rollback"
   },

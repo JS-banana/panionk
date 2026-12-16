@@ -11,8 +11,8 @@ export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
 /**
- * 两份字体都是子集：Plex 只留 ASCII，Noto 只留这张图用到的十几个汉字，
- * 加起来不到 14KB。改动图上的中文时要回头补子集（见 AGENTS.md）。
+ * 分享图复用站内同一套手写体 + Mono 体系（Satori 需要 TTF 格式）。
+ * 改动 data/site.ts 或 data/hero.ts 中的中文后，运行 scripts/subset-fonts.sh 重生成子集。
  */
 function font(file: string) {
   return readFileSync(join(process.cwd(), 'app/og', file));
@@ -20,16 +20,18 @@ function font(file: string) {
 
 function iconDataUri(iconPath: string) {
   const buffer = readFileSync(join(process.cwd(), 'public', iconPath));
-
   return `data:image/png;base64,${buffer.toString('base64')}`;
 }
 
 export default async function OpenGraphImage() {
   const icons = projects.slice(0, 6).map(project => ({
     name: project.name,
+    fit: project.iconFit,
     monogram: project.monogram ?? project.name,
     src: project.icon ? iconDataUri(project.icon) : null,
   }));
+
+  const [mottoLead, mottoTail] = heroContent.motto.split('，');
 
   return new ImageResponse(
     (
@@ -40,59 +42,107 @@ export default async function OpenGraphImage() {
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
-          background: '#ffffff',
-          padding: '76px 84px',
-          color: '#141414',
+          background: '#f7f5ef',
+          backgroundImage:
+            'radial-gradient(circle at 14% 0%, rgba(29, 77, 63, 0.12), transparent 52%), radial-gradient(circle at 90% 10%, rgba(196, 152, 92, 0.11), transparent 48%)',
+          padding: '68px 80px',
+          color: '#181816',
         }}
       >
         <div style={{ display: 'flex', flexDirection: 'column' }}>
-          <div style={{ fontFamily: 'Plex', fontWeight: 600, fontSize: 132, letterSpacing: 1 }}>
-            {siteMeta.name}
+          <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between' }}>
+            <div style={{ fontFamily: 'Excali', fontSize: 120, lineHeight: 1.04 }}>
+              {siteMeta.name}
+            </div>
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                fontFamily: 'Plex, Xiaolai',
+                fontSize: 24,
+                letterSpacing: 1,
+                color: '#6e6a62',
+              }}
+            >
+              <span>{`${siteMeta.nameZh} · ${siteMeta.handle} ·`}</span>
+              <span style={{ color: '#1d4d3f', fontWeight: 600, marginLeft: 12 }}>
+                {heroContent.role}
+              </span>
+            </div>
           </div>
+
           <div
             style={{
-              marginTop: 14,
-              fontFamily: 'Plex, Noto',
-              fontSize: 26,
+              display: 'flex',
+              alignItems: 'baseline',
+              marginTop: 42,
+              fontFamily: 'Xiaolai',
+              fontSize: 54,
               letterSpacing: 1.5,
-              color: '#8e8e8e',
+              color: '#181816',
             }}
           >
-            {`${siteMeta.nameZh} · ${siteMeta.handle}`}
-          </div>
-          <div style={{ marginTop: 46, fontFamily: 'Noto', fontSize: 52, letterSpacing: 1 }}>
-            {heroContent.motto}
+            {mottoTail ? (
+              <div style={{ display: 'flex', alignItems: 'baseline' }}>
+                <span>{`${mottoLead}，`}</span>
+                <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'stretch' }}>
+                  <span>{mottoTail}</span>
+                  <svg viewBox="0 0 132 10" width={224} height={12} fill="none" style={{ marginTop: 2 }}>
+                    <path
+                      d="M2 7.2C32 3.1 84 2.4 130 6.1"
+                      stroke="#1d4d3f"
+                      strokeWidth="3"
+                      strokeLinecap="round"
+                      opacity="0.72"
+                    />
+                  </svg>
+                </div>
+              </div>
+            ) : (
+              heroContent.motto
+            )}
           </div>
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between' }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <div style={{ display: 'flex', alignItems: 'center' }}>
-            {icons.map((icon, index) => (
-              <div
-                key={icon.name}
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  width: 64,
-                  height: 64,
-                  marginLeft: index === 0 ? 0 : 12,
-                  borderRadius: 32,
-                  fontFamily: 'Plex, Noto',
-                  fontSize: 15,
-                  fontWeight: 600,
-                  letterSpacing: 1,
-                  color: '#1d4d3f',
-                  border: '1px solid #e7e7e5',
-                  background: '#f7f8f7',
-                }}
-              >
-                {icon.src ? <img src={icon.src} alt="" width={40} height={40} /> : icon.monogram}
-              </div>
-            ))}
+            {icons.map((icon, index) => {
+              const radius = icon.fit === 'seal' ? 6 : 14;
+              const isInset = icon.fit === 'inset';
+              return (
+                <div
+                  key={icon.name}
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    width: 64,
+                    height: 64,
+                    marginLeft: index === 0 ? 0 : 14,
+                    borderRadius: radius,
+                    border: '1px solid #e5e0d6',
+                    background: isInset ? '#ffffff' : '#ffffff',
+                    padding: isInset ? 7 : 0,
+                    overflow: 'hidden',
+                  }}
+                >
+                  {icon.src ? (
+                    <img
+                      src={icon.src}
+                      alt=""
+                      width={isInset ? 48 : 64}
+                      height={isInset ? 48 : 64}
+                      style={{ objectFit: isInset ? 'contain' : 'cover' }}
+                    />
+                  ) : (
+                    icon.monogram
+                  )}
+                </div>
+              );
+            })}
           </div>
 
-          <div style={{ fontFamily: 'Plex', fontSize: 22, letterSpacing: 1, color: '#5b5b5b' }}>
+          <div style={{ fontFamily: 'Excali', fontSize: 26, color: '#54524c' }}>
             {heroContent.signoff}
           </div>
         </div>
@@ -101,8 +151,9 @@ export default async function OpenGraphImage() {
     {
       ...size,
       fonts: [
+        { name: 'Excali', data: font('og-excalifont.ttf'), weight: 400, style: 'normal' },
+        { name: 'Xiaolai', data: font('og-xiaolai.ttf'), weight: 400, style: 'normal' },
         { name: 'Plex', data: font('og-plex.ttf'), weight: 600, style: 'normal' },
-        { name: 'Noto', data: font('og-noto.ttf'), weight: 500, style: 'normal' },
       ],
     },
   );

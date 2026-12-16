@@ -7,9 +7,22 @@ import { siteUrl } from '@/lib/site-url';
 import './globals.css';
 
 /**
- * 自托管的拉丁子集，不走 Google CDN——相当一部分读者在国内。
- * 中文没有对应字形，会自动回落到系统无衬线，字体反差就是这么形成的。
+ * 全部自托管字体，不走 Google CDN（面向大量中国大陆读者）：
+ * - Excalifont + 小赖子集：复刻 Excalidraw 的中英手写体配对，用于字标、主张与项目名
+ * - IBM Plex Mono 拉丁子集：用于 handle、域名、平台短标与版权信息，与手写体形成精准反差
  */
+const excalifont = localFont({
+  src: [{ path: '../public/fonts/excalifont-regular.woff2', weight: '400', style: 'normal' }],
+  variable: '--font-excali',
+  display: 'swap',
+});
+
+const xiaolai = localFont({
+  src: [{ path: '../public/fonts/xiaolai-subset.woff2', weight: '400', style: 'normal' }],
+  variable: '--font-xiaolai',
+  display: 'swap',
+});
+
 const plexMono = localFont({
   src: [
     { path: '../public/fonts/ibm-plex-mono-latin-400.woff2', weight: '400', style: 'normal' },
@@ -44,7 +57,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="zh-CN" className={plexMono.variable}>
+    <html
+      lang="zh-CN"
+      className={`${excalifont.variable} ${xiaolai.variable} ${plexMono.variable}`}
+    >
       <body>
         <script
           type="application/ld+json"

@@ -1,4 +1,6 @@
 export const heroContent = {
+  /** 身份短标，与结构化数据 jobTitle 保持一致 */
+  role: 'AI Builder',
   /** 主张，Hero 里字号最大的一句中文。展示文案不带句末句号 */
   motto: '拥抱技术，热爱生活',
   /** 补充：前半句说性格，后半句说领域，用逗号串成一句，避免行中出现句号 */
