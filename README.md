@@ -1,27 +1,27 @@
-# PANIONK
+# Panionk
 
-孙小帅（Panionk）的个人门户网站，静态导出部署于 [laifuyou.com](https://laifuyou.com)。
+孙小帅的个人主页，汇集我做的网站和开源软件工具，也是通往博客、GitHub、掘金、X 和公众号的入口。
 
-采用浅色美术纸面 + Excalifont / 小赖手写体 + 纯白产品卡片设计，收录自研网站与开源软件工具。
+**在线访问：[laifuyou.com](https://laifuyou.com)**
 
-## Stack
+![laifuyou.com 桌面端首页：Panionk 手写字标和「拥抱技术，热爱生活」标语，下方是网站与软件工具两组项目卡片](docs/readme/home.webp)
 
-- Next.js 15（Static Export）· React 19 · TypeScript
-- Tailwind CSS v4（preflight）+ 手写 CSS（`app/globals.css`）
-- 自托管字体：Excalifont、小赖字体子集、IBM Plex Mono（无外部 CDN）
+## 设计
 
-## Content
+整站只有一页，从上往下滚完，没有导航。白色项目卡片铺在暖白纸面上；名字和标题用 Excalifont 与小赖手写体，描述用系统字体，域名、平台这类信息用 IBM Plex Mono。
 
-所有文案、链接与项目配置都在 `data/` 下维护。如果修改了中文展示文案，请同步运行字体子集脚本更新网页与 OG 分享图字形。
+页面完全静态，字体全部自托管，国内访问不依赖 Google Fonts。动效只用 CSS 实现，并会跟随系统的“减少动态效果”设置。设计上的取舍记录在 [ADR 0002](docs/adr/0002-paper-card-redesign.md)。
 
-## Commands
+## 本地运行
+
+项目基于 Next.js 15（静态导出）、React 19 和 TypeScript，需要 Node.js 与 pnpm。
 
 ```bash
 pnpm install
-pnpm dev            # 本地预览
-pnpm lint           # ESLint 检查
-pnpm build          # 静态导出到 out/
-pnpm fonts:subset   # 重新生成小赖字体与 OG 字体子集（需 fonttools）
-pnpm ship           # 构建并发布到服务器
-pnpm rollback       # 回滚到上一个版本
+pnpm dev     # 本地预览
+pnpm build   # 静态导出到 out/
 ```
+
+文案、链接和项目列表都在 [`data/`](data/) 里。改了中文文案后，要运行 `pnpm fonts:subset` 重新裁剪字体子集，否则新增的字在网页上会退回系统字体，在分享图上则显示为空白。这一步需要安装 fonttools（含 brotli），并通过 `XIAOLAI_TTF` 环境变量指定小赖字体源文件。
+
+`pnpm ship` 和 `pnpm rollback` 用于把站点发布到作者自己的服务器或回滚，依赖本机的 SSH 配置，其他人无法使用。

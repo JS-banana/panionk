@@ -29,6 +29,7 @@ dist/
 .omx/
 skills-lock.json
 
-# local docs (design refs, agent notes) — ADRs stay versioned
+# local docs (design refs, agent notes) — ADRs and README images stay versioned
 docs/*
 !docs/adr/
+!docs/readme/
